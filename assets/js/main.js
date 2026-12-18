@@ -3,6 +3,27 @@
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Fetch optional scripts after the page loads. Count visits even when readers
+  // don't scroll to the map, and never wait for the widget to show the page.
+  function loadScript(container, id) {
+    var script = document.createElement('script');
+    if (id) script.id = id;
+    script.async = true;
+    script.fetchPriority = 'low';
+    script.src = container.dataset.script;
+    container.appendChild(script);
+  }
+  window.addEventListener('load', function () {
+    loadScript(document.getElementById('visitorMap'), 'mapmyvisitors');
+    loadScript(document.getElementById('visitors'));
+    var wide = window.matchMedia('(min-width: 62.5em)');
+    function loadBackground() {
+      loadScript(document.querySelector('.bg'));
+    }
+    if (wide.matches) loadBackground();
+    else wide.addEventListener('change', loadBackground, { once: true });
+  }, { once: true });
+
   /* ----- theme toggle ----- */
   var btn = document.getElementById('themeToggle');
   function currentTheme() {
@@ -208,22 +229,21 @@
   window.addEventListener('resize', scheduleNav);
   updateNav();
 
-  /* ----- scroll reveal ----- */
-  var revealEls = document.querySelectorAll('.reveal');
+  /* Never hide the first screen. Only animate content that starts offscreen. */
   if ('IntersectionObserver' in window && !reduce) {
+    var offscreen = new WeakSet();
     var ro = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
+        if (!entry.isIntersecting) {
+          offscreen.add(entry.target);
+          return;
+        }
+        if (offscreen.has(entry.target)) entry.target.classList.add('is-in');
         ro.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-    Array.prototype.forEach.call(revealEls, function (el) { ro.observe(el); });
-  } else {
-    Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-in'); });
+    }, { rootMargin: '80px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { ro.observe(el); });
   }
-  // safety net: never leave content hidden if an observer callback is missed
-  setTimeout(function () { Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-in'); }); }, 3000);
 
   /* ----- News: collapsed to the latest three until expanded ----- */
   var newsList = document.getElementById('newsList');
@@ -249,17 +269,10 @@
   }
 
   /* ----- live star counts on "Code" links (fails silently, e.g. when rate-limited) ----- */
-  var codeLinks = document.querySelectorAll('a[data-repo]');
-  Array.prototype.forEach.call(codeLinks, function (a) {
+  function refreshStars(a) {
     var repo = a.getAttribute('data-repo');
-    if (!repo) return;
-    var s = document.createElement('span');
-    s.className = 'stars';
-    a.appendChild(s);
-    // fallback count baked into the HTML shows at once; the live number replaces it when the API answers
-    var shown = parseInt(a.getAttribute('data-stars'), 10);
-    if (!isNaN(shown)) s.textContent = '★ ' + shown; else shown = 0;
-    if (typeof fetch !== 'function') return;
+    var s = a.querySelector('.stars');
+    var shown = parseInt(a.dataset.stars, 10) || 0;
     fetch('https://api.github.com/repos/' + repo, { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
@@ -277,5 +290,19 @@
         })(performance.now());
       })
       .catch(function () { if (s.textContent === '') s.remove(); });
+  }
+  var starObserver = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      starObserver.unobserve(entry.target);
+      refreshStars(entry.target);
+    });
+  }, { rootMargin: '300px 0px' });
+  document.querySelectorAll('a[data-repo]').forEach(function (a) {
+    var s = document.createElement('span');
+    s.className = 'stars';
+    if (a.dataset.stars) s.textContent = '★ ' + a.dataset.stars;
+    a.appendChild(s);
+    if (starObserver && window.fetch) starObserver.observe(a);
   });
 })();

@@ -16,7 +16,6 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/fonts.css?v=20260923b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Yuhang Zhang","alternateName":"章雨航",
    "url":"https://yuhangzhang.com/","image":"https://yuhangzhang.com/assets/img/yuhang.jpg",
@@ -24,9 +23,10 @@
    "email":"mailto:yuhang004@e.ntu.edu.sg",
    "sameAs":["https://scholar.google.com/citations?user=KWGURJoAAAAJ","https://github.com/zzzzzyh111","https://www.linkedin.com/in/yuhang-zhang-422a47279/"]}
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261218f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218g">
+  <script src="assets/js/main.js?v=20261218g" defer></script>
   <script>
-    // Flag JS availability (gates scroll-reveal styles) and apply the saved theme before first paint.
+    // Enable compact navigation and apply the saved theme before first paint.
     document.documentElement.classList.add('js');
     (function () {
       try {
@@ -38,7 +38,7 @@
 </head>
 <body id="top">
   <!-- Background layer. Kept separate so it can later be swapped for a canvas / interactive effect. -->
-  <div class="bg" aria-hidden="true"><canvas id="bgCanvas"></canvas></div>
+  <div class="bg" data-script="assets/js/bg.js?v=20261218a" aria-hidden="true"><canvas id="bgCanvas"></canvas></div>
 
   <header class="nav">
     <div class="nav__inner">
@@ -68,7 +68,7 @@
     <!-- ===================== Hero ===================== -->
     <section class="hero" id="about">
       <div class="hero__photo">
-        <img src="assets/img/yuhang.jpg" alt="Portrait of Yuhang Zhang" width="200" height="250">
+        <img src="assets/img/yuhang.jpg" alt="Portrait of Yuhang Zhang" width="200" height="250" fetchpriority="high">
       </div>
       <div class="hero__text">
         <h1 class="hero__name">Yuhang Zhang <span class="hero__cn" lang="zh-Hans">章雨航</span></h1>
@@ -119,17 +119,17 @@
     <section class="section reveal" id="news">
       <h2><span class="h2__emoji" aria-hidden="true">📢</span>News</h2>
       <ul class="news is-collapsed" id="newsList">
-        <li class="reveal" style="--i:0"><time datetime="2026-12">Dec. 2026</time><span>🎉 Our paper <a href="https://eugshang.github.io/Skytopia/" target="_blank" rel="noopener">Skytopia</a> has been accepted to ICLR 2027!</span></li>
-        <li class="reveal" style="--i:1"><time datetime="2026-09">Sep. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2609.26007" target="_blank" rel="noopener">Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models</a> is now on arXiv.</span></li>
-        <li class="reveal" style="--i:2"><time datetime="2026-07">Jul. 2026</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/11601135" target="_blank" rel="noopener">Oracle-Guided Masked Contrastive Reinforcement Learning for Visuomotor Policies</a> has been accepted to IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)!</span></li>
-        <li class="reveal" style="--i:3"><time datetime="2026-04">Apr. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2604.05062" target="_blank" rel="noopener">GaussFly: Contrastive Reinforcement Learning for Visuomotor Policies in 3D Gaussian Fields</a> is now on arXiv.</span></li>
-        <li class="reveal" style="--i:4"><time datetime="2026-02">Feb. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2602.01040" target="_blank" rel="noopener">Learning Adaptive Cross-Embodiment Visuomotor Policy with Contrastive Prompt Orchestration</a> is now on arXiv.</span></li>
-        <li class="reveal" style="--i:5"><time datetime="2025-06">Jun. 2025</time><span>📄 Our paper <a href="https://arxiv.org/abs/2506.10756" target="_blank" rel="noopener">Grounded Vision-Language Navigation for UAVs with Open-Vocabulary Goal Understanding</a> is now on arXiv.</span></li>
+        <li class="reveal"><time datetime="2026-12">Dec. 2026</time><span>🎉 Our paper <a href="https://eugshang.github.io/Skytopia/" target="_blank" rel="noopener">Skytopia</a> has been accepted to ICLR 2027!</span></li>
+        <li class="reveal"><time datetime="2026-09">Sep. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2609.26007" target="_blank" rel="noopener">Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models</a> is now on arXiv.</span></li>
+        <li class="reveal"><time datetime="2026-07">Jul. 2026</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/11601135" target="_blank" rel="noopener">Oracle-Guided Masked Contrastive Reinforcement Learning for Visuomotor Policies</a> has been accepted to IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)!</span></li>
+        <li class="reveal"><time datetime="2026-04">Apr. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2604.05062" target="_blank" rel="noopener">GaussFly: Contrastive Reinforcement Learning for Visuomotor Policies in 3D Gaussian Fields</a> is now on arXiv.</span></li>
+        <li class="reveal"><time datetime="2026-02">Feb. 2026</time><span>📄 Our paper <a href="https://arxiv.org/abs/2602.01040" target="_blank" rel="noopener">Learning Adaptive Cross-Embodiment Visuomotor Policy with Contrastive Prompt Orchestration</a> is now on arXiv.</span></li>
+        <li class="reveal"><time datetime="2025-06">Jun. 2025</time><span>📄 Our paper <a href="https://arxiv.org/abs/2506.10756" target="_blank" rel="noopener">Grounded Vision-Language Navigation for UAVs with Open-Vocabulary Goal Understanding</a> is now on arXiv.</span></li>
         <!-- TODO: confirm month -->
-        <li class="reveal" style="--i:6"><time datetime="2025-04">Apr. 2025</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/10960642" target="_blank" rel="noopener">Learning Cross-Modal Visuomotor Policies for Autonomous Drone Navigation</a> has been accepted to IEEE Robotics and Automation Letters (RA&#8209;L)!</span></li>
+        <li class="reveal"><time datetime="2025-04">Apr. 2025</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/10960642" target="_blank" rel="noopener">Learning Cross-Modal Visuomotor Policies for Autonomous Drone Navigation</a> has been accepted to IEEE Robotics and Automation Letters (RA&#8209;L)!</span></li>
         <!-- TODO: confirm month -->
-        <li class="reveal" style="--i:7"><time datetime="2024-09">Sep. 2024</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/10684842" target="_blank" rel="noopener">NPE-DRL: Enhancing Perception Constrained Obstacle Avoidance with Non-Expert Policy Guided Reinforcement Learning</a> has been accepted to IEEE Transactions on Artificial Intelligence (TAI)!</span></li>
-        <li class="reveal" style="--i:8"><time datetime="2023-08">Aug. 2023</time><span>🚀 I've started my Ph.D. at Nanyang Technological University!</span></li>
+        <li class="reveal"><time datetime="2024-09">Sep. 2024</time><span>🎉 Our paper <a href="https://ieeexplore.ieee.org/document/10684842" target="_blank" rel="noopener">NPE-DRL: Enhancing Perception Constrained Obstacle Avoidance with Non-Expert Policy Guided Reinforcement Learning</a> has been accepted to IEEE Transactions on Artificial Intelligence (TAI)!</span></li>
+        <li class="reveal"><time datetime="2023-08">Aug. 2023</time><span>🚀 I've started my Ph.D. at Nanyang Technological University!</span></li>
       </ul>
       <button class="news__toggle" id="newsToggle" type="button" aria-expanded="false" aria-controls="newsList" hidden>
         <span class="news__toggle-label">Show all updates</span>
@@ -145,11 +145,11 @@
       <span class="sr-only" id="paperCount" role="status"></span>
       <ol class="pubs" id="paperList">
 
-        <li class="pub reveal" data-topics="embodied-vision world-models" style="--i:0">
+        <li class="pub reveal" data-topics="embodied-vision world-models">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/skytopia.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/skytopia.jpg" alt="Skytopia framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/skytopia.jpg" alt="Skytopia framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/skytopia.mp4" data-onboard="4"></video>
             <button type="button" class="pub__play" hidden>
@@ -170,11 +170,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="embodied-vision visuomotor" style="--i:1">
+        <li class="pub reveal" data-topics="embodied-vision visuomotor">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/gaussfly.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/gaussfly.jpg" alt="GaussFly framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/gaussfly.jpg" alt="GaussFly framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/gaussfly.mp4" data-onboard="4"></video>
             <button type="button" class="pub__play" hidden>
@@ -195,11 +195,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="visuomotor" style="--i:2">
+        <li class="pub reveal" data-topics="visuomotor">
           <a class="pub__thumb pub__figure" href="https://arxiv.org/abs/2602.01040" target="_blank" rel="noopener" aria-label="Read the CAPO paper on arXiv">
             <picture>
               <source srcset="assets/figs/capo.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/capo.jpg" alt="CAPO framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/capo.jpg" alt="CAPO framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <span class="pub__bar"><span>Framework</span><span>View paper ↗</span></span>
           </a>
@@ -214,11 +214,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="embodied-vision visuomotor" style="--i:3">
+        <li class="pub reveal" data-topics="embodied-vision visuomotor">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/omc-rl.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/omc-rl.jpg" alt="OMC-RL framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/omc-rl.jpg" alt="OMC-RL framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/omc-rl.mp4" data-onboard="4"></video>
             <button type="button" class="pub__play" hidden>
@@ -239,11 +239,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="embodied-vision vln" style="--i:4">
+        <li class="pub reveal" data-topics="embodied-vision vln">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/vlfly.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/vlfly.jpg" alt="VLFly framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/vlfly.jpg" alt="VLFly framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/vlfly.mp4" data-onboard="4"></video>
             <button type="button" class="pub__play" hidden>
@@ -264,11 +264,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="visuomotor" style="--i:5">
+        <li class="pub reveal" data-topics="visuomotor">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/cl4nav.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/cl4nav.jpg" alt="CL4Nav framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/cl4nav.jpg" alt="CL4Nav framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/cl4nav.mp4" data-onboard="4"></video>
             <button type="button" class="pub__play" hidden>
@@ -289,11 +289,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="embodied-vision" style="--i:6">
+        <li class="pub reveal" data-topics="embodied-vision">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/npe-drl.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/npe-drl.jpg" alt="NPE-DRL framework diagram" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/npe-drl.jpg" alt="NPE-DRL framework diagram" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/npe-drl.mp4"></video>
             <button type="button" class="pub__play" hidden>
@@ -313,11 +313,11 @@
           </div>
         </li>
 
-        <li class="pub reveal" data-topics="embodied-vision" style="--i:7">
+        <li class="pub reveal" data-topics="embodied-vision">
           <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/aiaa-framework.webp" type="image/webp">
-              <img class="pub__media" src="assets/figs/aiaa-framework.jpg" alt="Framework of the DQN-based obstacle detection and avoidance system" loading="lazy" decoding="async">
+              <img class="pub__media" src="assets/figs/aiaa-framework.jpg" alt="Framework of the DQN-based obstacle detection and avoidance system" loading="lazy" decoding="async" fetchpriority="low">
             </picture>
             <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/aiaa.mp4"></video>
             <button type="button" class="pub__play" hidden>
@@ -339,30 +339,47 @@
         </li>
 
       </ol>
+      <script>
+        // Native lazy loading can request several large diagrams on the first screen.
+        // Limit that look-ahead before the browser lays out the publication list.
+        if ('IntersectionObserver' in window) {
+          const figures = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              entry.target.querySelector('img').hidden = false;
+              figures.unobserve(entry.target);
+            });
+          }, { rootMargin: '360px 0px' });
+          document.querySelectorAll('.pub__thumb').forEach(thumb => {
+            figures.observe(thumb);
+            thumb.querySelector('img').hidden = true;
+          });
+        }
+      </script>
     </section>
 
     <!-- ===================== Education ===================== -->
     <section class="section reveal" id="education">
       <h2><span class="h2__emoji" aria-hidden="true">🎓</span>Education</h2>
       <ul class="edus">
-        <li class="edu reveal" style="--i:0">
-          <img class="edu__logo edu__logo--ntu" src="assets/img/logo/ntu.png" alt="" width="56" height="56">
+        <li class="edu reveal">
+          <img class="edu__logo edu__logo--ntu" src="assets/img/logo/ntu.png" alt="" width="56" height="56" loading="lazy" decoding="async" fetchpriority="low">
           <div class="edu__body">
             <div class="edu__head"><h3>Nanyang Technological University</h3><span class="edu__time">Aug 2023 – Dec 2026 (expected)</span></div>
             <p>Ph.D. in Robotics and Intelligent Systems · Full Scholarship</p>
             <p class="muted">Supervisor: <a href="https://www.iclab.to/" target="_blank" rel="noopener">Assoc. Prof. Mir Feroskhan</a></p>
           </div>
         </li>
-        <li class="edu reveal" style="--i:1">
-          <img class="edu__logo edu__logo--ntu" src="assets/img/logo/ntu.png" alt="" width="56" height="56">
+        <li class="edu reveal">
+          <img class="edu__logo edu__logo--ntu" src="assets/img/logo/ntu.png" alt="" width="56" height="56" loading="lazy" decoding="async" fetchpriority="low">
           <div class="edu__body">
             <div class="edu__head"><h3>Nanyang Technological University</h3><span class="edu__time">Aug 2021 – Jun 2023</span></div>
             <p>M.Eng. in Robotics and Intelligent Systems</p>
             <p class="muted">Supervisor: <a href="https://lvchen.wixsite.com/automan" target="_blank" rel="noopener">Assoc. Prof. Chen Lv</a></p>
           </div>
         </li>
-        <li class="edu reveal" style="--i:2">
-          <img class="edu__logo" src="assets/img/logo/heu.png" alt="" width="56" height="56">
+        <li class="edu reveal">
+          <img class="edu__logo" src="assets/img/logo/heu.png" alt="" width="56" height="56" loading="lazy" decoding="async" fetchpriority="low">
           <div class="edu__body">
             <div class="edu__head"><h3>Harbin Engineering University</h3><span class="edu__time">Sep 2017 – Jun 2021</span></div>
             <p>B.Eng. in Flight Vehicle Propulsion Engineering</p>
@@ -406,7 +423,7 @@
   </a>
 
   <footer class="footer">
-    <section class="visitors" id="visitors" aria-label="Site visitors">
+    <section class="visitors" id="visitors" data-script="assets/js/globe.js?v=20261218e" aria-label="Site visitors">
       <div class="visitors__bar" hidden>
         <strong>Visitors</strong>
         <div class="visitors__switch" role="group" aria-label="Visitor view" hidden>
@@ -420,17 +437,11 @@
           <canvas width="600" height="600" tabindex="0" aria-label="Visitor globe. Drag or use the arrow keys to rotate. Select a dot to see its location."></canvas>
           <div class="visitors__caption"></div>
         </div>
-        <div id="visitorMap">
-          <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=Xx_YP3xjGGhocDa_a32OfoHy_p0syWe1y-2ZVOqiUIA&amp;cl=f3efe6&amp;w=a"></script>
-        </div>
+        <div id="visitorMap" data-script="https://mapmyvisitors.com/map.js?d=Xx_YP3xjGGhocDa_a32OfoHy_p0syWe1y-2ZVOqiUIA&amp;cl=f3efe6&amp;w=a"></div>
       </div>
     </section>
     <p>© 2026 Yuhang Zhang · <span lang="zh-Hans">章雨航</span> <span class="footer__date">Last updated Dec 2026</span></p>
     <p class="footer__invitation"><a href="mailto:yuhang004@e.ntu.edu.sg">Let’s talk</a> about the future of robotics.</p>
   </footer>
-
-  <script src="assets/js/bg.js?v=20261218a" defer></script>
-  <script src="assets/js/main.js?v=20261218d" defer></script>
-  <script src="assets/js/globe.js?v=20261218e" defer></script>
 </body>
 </html>

@@ -8,12 +8,11 @@ Plain HTML + CSS + a little JavaScript. No build step, no Jekyll (`.nojekyll` is
 
 ```
 index.html            # all page content lives here
-assets/css/style.css  # design tokens (:root), light/dark themes, layout
+assets/css/style.css  # fonts, design tokens (:root), light/dark themes, layout
 assets/js/bg.js       # 3DGS-style point-field background (canvas, no libraries)
 assets/js/globe.js    # interactive visitor globe using the existing map's markers
 assets/js/main.js     # theme, navigation, research filters, video previews, scroll reveal, star counts
-assets/css/fonts.css  # self-hosted Inter + Source Serif 4 (no Google Fonts request)
-assets/fonts/         # the two variable woff2 files
+assets/fonts/         # self-hosted Inter and Source Serif 4 variable woff2 files
 assets/img/yuhang.jpg # portrait
 assets/img/logo/      # school logos
 assets/figs/          # one framework figure per paper (WebP, 960px wide)
@@ -37,7 +36,9 @@ raw/                  # originals handed over (gitignored, never published)
 - **Make a thumbnail**: crop the paper's framework figure, then save it about 960px wide as WebP at quality 86.
 - **Add news**: add one `<li>` at the top of `<ul class="news">`. Only the latest three show until the reader expands the list.
 - **Visitor map**: the globe reads locations and counts from the single MapMyVisitors
-  widget in `#visitorMap`. The Globe / Map buttons switch views without reloading it.
+  widget in `#visitorMap`. Keep its URL in `data-script` so it loads after the page
+  without blocking the introduction or requiring a scroll to the footer.
+  The Globe / Map buttons switch views without reloading the widget.
   Blocking the widget leaves the globe without markers. No visitor data is checked
   into the repository. The [statistics dashboard](https://mapmyvisitors.com/web/1c8eq)
   is available here for reference.
@@ -60,10 +61,16 @@ published sequence for the remaining 4 seconds.
 | NPE-DRL | [Real flight, external camera](https://github.com/zzzzzyh111/NonExpert-Guided-Visual-UAV-Navigation-Gazebo/blob/HEAD/Assets/demo.gif) | 0:00 |
 | AIAA 2023 | [Gazebo simulation](https://github.com/zzzzzyh111/gazebo_uav_RL/blob/HEAD/Record/Image/Trajectory.gif) | 0:00 |
 
-## Cache
+## Loading and cache
+
+Keep the first screen readable before JavaScript runs. Only the main stylesheet and
+deferred `main.js` are needed for the layout and controls. The background (wide screens
+only), globe and visitor widget load after the window load event. Publication diagrams
+and live GitHub counts load as their cards approach the viewport. Videos get a source
+only on interaction.
 
 `index.html` links the stylesheet and scripts with a `?v=<date>` suffix. **Bump that suffix whenever you edit
-`style.css`, `fonts.css`, `bg.js`, `globe.js` or `main.js`**, otherwise a visitor's browser can pair new HTML with an old
+`style.css`, `bg.js`, `globe.js` or `main.js`**, otherwise a visitor's browser can pair new HTML with an old
 cached stylesheet and the layout breaks. When replacing an image that is already live, rename the file instead
 of overwriting it, for the same reason.
 
