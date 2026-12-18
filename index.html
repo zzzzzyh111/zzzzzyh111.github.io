@@ -24,7 +24,7 @@
    "email":"mailto:yuhang004@e.ntu.edu.sg",
    "sameAs":["https://scholar.google.com/citations?user=KWGURJoAAAAJ","https://github.com/zzzzzyh111","https://www.linkedin.com/in/yuhang-zhang-422a47279/"]}
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261218a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218b">
   <script>
     // Flag JS availability (gates scroll-reveal styles) and apply the saved theme before first paint.
     document.documentElement.classList.add('js');
@@ -146,12 +146,17 @@
       <ol class="pubs" id="paperList">
 
         <li class="pub reveal" data-topics="embodied-vision world-models" style="--i:0">
-          <a class="pub__thumb" href="https://eugshang.github.io/Skytopia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <div class="pub__thumb pub__preview">
             <picture>
               <source srcset="assets/figs/skytopia.webp" type="image/webp">
               <img class="pub__media" src="assets/figs/skytopia.jpg" alt="Skytopia framework diagram" loading="lazy" decoding="async">
             </picture>
-          </a>
+            <video muted playsinline preload="none" aria-hidden="true" data-src="assets/videos/skytopia-point-goal.mp4"></video>
+            <button type="button" class="pub__play" hidden>
+              <span class="pub__play-label">Preview · 7s</span>
+              <span class="sr-only"> Skytopia point-goal navigation</span>
+            </button>
+          </div>
           <div class="pub__body">
             <div class="pub__meta"><span class="badge badge--journal">ICLR</span><span class="pub__year">2027</span></div>
             <h3 class="pub__title"><a href="https://arxiv.org/abs/2609.26007" target="_blank" rel="noopener">Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models</a></h3>
@@ -377,6 +382,6 @@
   </footer>
 
   <script src="assets/js/bg.js?v=20261218a" defer></script>
-  <script src="assets/js/main.js?v=20261218a" defer></script>
+  <script src="assets/js/main.js?v=20261218b" defer></script>
 </body>
 </html>

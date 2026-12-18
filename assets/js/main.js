@@ -104,6 +104,65 @@
   window.addEventListener('hashchange', syncTopic);
   syncTopic();
 
+  /* ----- short, opt-in publication previews ----- */
+  document.querySelectorAll('.pub__preview').forEach(function (box) {
+    var video = box.querySelector('video');
+    var button = box.querySelector('.pub__play');
+    var label = button.querySelector('.pub__play-label');
+    var original = label.textContent;
+    var hoverTimer;
+    if (!video.canPlayType('video/mp4')) return;
+    button.hidden = false;
+
+    function stop() {
+      clearTimeout(hoverTimer);
+      video.pause();
+      box.classList.remove('is-playing');
+      label.textContent = original;
+    }
+    function play() {
+      clearTimeout(hoverTimer);
+      if (!video.src) video.src = video.dataset.src;
+      video.currentTime = 0;
+      video.muted = true;
+      label.textContent = 'Loading…';
+      video.play().catch(function (error) {
+        // Leaving the thumbnail before playback starts aborts the play promise.
+        if (error.name !== 'AbortError') stop();
+      });
+    }
+    video.addEventListener('playing', function () {
+      if (video.paused) return;
+      box.classList.add('is-playing');
+      label.textContent = 'Stop';
+    });
+    video.addEventListener('ended', stop);
+    video.addEventListener('error', function () {
+      stop();
+      button.hidden = true;
+    });
+    button.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !video.paused || reduce ||
+          (navigator.connection && navigator.connection.saveData)) return;
+      hoverTimer = setTimeout(play, 300);
+    });
+    button.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') stop();
+    });
+    button.addEventListener('click', function () {
+      if (video.paused) play();
+      else stop();
+    });
+    button.addEventListener('blur', stop);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) stop();
+      }).observe(box);
+    }
+  });
+
   /* ----- active section and back to top ----- */
   var links = Array.from(document.querySelectorAll('.nav__links a'));
   var sections = links.map(function (a) { return document.querySelector(a.hash); });
