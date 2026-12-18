@@ -24,7 +24,7 @@
    "email":"mailto:yuhang004@e.ntu.edu.sg",
    "sameAs":["https://scholar.google.com/citations?user=KWGURJoAAAAJ","https://github.com/zzzzzyh111","https://www.linkedin.com/in/yuhang-zhang-422a47279/"]}
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261218b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218c">
   <script>
     // Flag JS availability (gates scroll-reveal styles) and apply the saved theme before first paint.
     document.documentElement.classList.add('js');
@@ -374,14 +374,32 @@
   </a>
 
   <footer class="footer">
-    <div class="visitors" id="visitors">
-      <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=Xx_YP3xjGGhocDa_a32OfoHy_p0syWe1y-2ZVOqiUIA&amp;cl=f3efe6&amp;w=a"></script>
-    </div>
+    <section class="visitors" id="visitors" aria-label="Site visitors">
+      <div class="visitors__bar" hidden>
+        <strong>Visitors</strong>
+        <div class="visitors__switch" role="group" aria-label="Visitor view" hidden>
+          <button type="button" aria-pressed="true" aria-controls="globe">Globe</button>
+          <button type="button" aria-pressed="false" aria-controls="visitorMap">Map</button>
+        </div>
+        <button class="visitors__spin" type="button" aria-controls="globe" aria-label="Pause rotation" title="Pause rotation"></button>
+      </div>
+      <div class="visitors__stage">
+        <div id="globe" hidden>
+          <canvas width="600" height="600" tabindex="0" aria-label="Visitor globe. Drag or use the arrow keys to rotate. Select a dot to see its location."></canvas>
+          <div class="visitors__caption"></div>
+        </div>
+        <div id="visitorMap">
+          <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=Xx_YP3xjGGhocDa_a32OfoHy_p0syWe1y-2ZVOqiUIA&amp;cl=f3efe6&amp;w=a"></script>
+        </div>
+      </div>
+      <a href="https://mapmyvisitors.com/web/1c8eq" target="_blank" rel="noopener">Visitor stats on MapMyVisitors ↗</a>
+    </section>
     <p>© 2026 Yuhang Zhang · <span lang="zh-Hans">章雨航</span> · Last updated Dec 2026</p>
     <p class="footer__small">Hand-built with plain HTML &amp; CSS · Hosted on GitHub Pages</p>
   </footer>
 
   <script src="assets/js/bg.js?v=20261218a" defer></script>
   <script src="assets/js/main.js?v=20261218b" defer></script>
+  <script src="assets/js/globe.js?v=20261218c" defer></script>
 </body>
 </html>
