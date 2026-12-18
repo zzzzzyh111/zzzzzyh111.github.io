@@ -36,11 +36,11 @@ raw/                  # originals handed over (gitignored, never published)
   `/GaussFly_Web/` independently from its own `gh-pages` branch.
 - **Make a thumbnail**: crop the paper's framework figure, then save it about 960px wide as WebP at quality 86.
 - **Add news**: add one `<li>` at the top of `<ul class="news">`. Only the latest three show until the reader expands the list.
-- **Visitor map**: keep the single MapMyVisitors widget in `#visitorMap` and its
-  [statistics link](https://mapmyvisitors.com/web/1c8eq). The globe reads the locations and
-  counts from the widget after it renders. No visitor data is checked into the repository.
-  The Globe / Map buttons switch views without reloading the widget. If a browser blocks
-  the widget, the globe has no markers and the statistics link remains available.
+- **Visitor map**: the globe reads locations and counts from the single MapMyVisitors
+  widget in `#visitorMap`. The Globe / Map buttons switch views without reloading it.
+  Blocking the widget leaves the globe without markers. No visitor data is checked
+  into the repository. The [statistics dashboard](https://mapmyvisitors.com/web/1c8eq)
+  is available here for reference.
   Land dots are sampled from the public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
 - **Change colours / background**: edit the tokens at the top of `assets/css/style.css`; the background is the `.bg` layer.
 

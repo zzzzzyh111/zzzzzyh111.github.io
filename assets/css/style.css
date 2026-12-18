@@ -670,8 +670,10 @@ html.js .news.is-collapsed > li:nth-child(3)::before { bottom: calc(100% - 16px)
   border-top: 1px solid var(--border);
   background: var(--bg-translucent-soft);
 }
-.footer p { margin: 4px 0; }
-.footer__small { font-size: 0.8rem; opacity: 0.8; }
+.footer p { margin: 4px 0; text-wrap: balance; }
+.footer__date::before { content: "· "; }
+.footer__invitation { font: 500 1rem/1.5 var(--font-serif); color: var(--text); }
+.footer__invitation a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- responsive ---------- */
 @media (min-width: 45.01em) and (max-width: 50em) {
@@ -738,6 +740,8 @@ html.js .news.is-collapsed > li:nth-child(3)::before { bottom: calc(100% - 16px)
   .nav__extra a { padding: 11px 14px; border-radius: 8px; }
 }
 @media (max-width: 33em) {
+  .footer__date { display: block; }
+  .footer__date::before { content: none; }
   .hero__cn { display: block; margin: 3px 0 0; font-size: .72em; }
   .links .wide-label { display: none; }
   .links { justify-content: space-between; }
