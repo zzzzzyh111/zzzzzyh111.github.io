@@ -299,6 +299,7 @@
     // Both views keep their dimensions so the page doesn't jump during a switch.
     [globe, map].forEach((panel, i) => {
       const active = i === Number(useMap);
+      panel.inert = !active;
       if (active) panel.removeAttribute('aria-hidden');
       else panel.setAttribute('aria-hidden', 'true');
       views.children[i].setAttribute('aria-pressed', String(active));

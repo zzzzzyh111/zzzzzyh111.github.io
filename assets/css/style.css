@@ -639,8 +639,13 @@ html.js .news.is-collapsed > li:nth-child(3)::before { bottom: calc(100% - 16px)
 }
 .visitors__stage { display: grid; align-items: center; margin: 6px auto; }
 .visitors__stage > div { grid-area: 1 / 1; min-width: 0; }
-/* Keep the original widget measurable while the globe is active. */
-.visitors [aria-hidden="true"] { visibility: hidden; }
+/* The widget sets visibility on individual SVG markers. Hide the entire
+   inactive layer while preserving its dimensions for map calculations. */
+.visitors__stage > [aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 #visitorMap { overflow: hidden; border-radius: 10px; }
 #globe canvas {
   display: block;
