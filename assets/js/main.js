@@ -18,34 +18,118 @@
     });
   }
 
-  /* ----- highlight the nav link of the section in view ----- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
-  var byId = {};
-  links.forEach(function (a) {
-    var id = a.getAttribute('href').slice(1);
-    if (document.getElementById(id)) byId[id] = a;
+  /* ----- compact navigation ----- */
+  var more = document.querySelector('.nav__more');
+  var extra = document.getElementById('navExtra');
+  function closeMenu() { more.setAttribute('aria-expanded', 'false'); }
+  more.addEventListener('click', function () {
+    more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'));
   });
-  if ('IntersectionObserver' in window && links.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('is-active'); });
-        var a = byId[entry.target.id];
-        if (a) a.classList.add('is-active');
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    Object.keys(byId).forEach(function (id) { io.observe(document.getElementById(id)); });
-  }
+  document.addEventListener('click', function (e) {
+    if (!more.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('focusin', function (e) {
+    if (!extra.contains(e.target) && !more.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && more.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      more.focus();
+    }
+  });
+  window.matchMedia('(max-width: 45em)').addEventListener('change', closeMenu);
 
-  /* ----- back-to-top button ----- */
-  var toTop = document.getElementById('toTop');
-  if (toTop) {
-    var toTopTick = false;
-    function updateToTop() { toTop.classList.toggle('is-visible', window.scrollY > 480); toTopTick = false; }
-    window.addEventListener('scroll', function () { if (!toTopTick) { toTopTick = true; requestAnimationFrame(updateToTop); } }, { passive: true });
-    updateToTop();
-    toTop.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  /* ----- publication filters and shareable topic links ----- */
+  var papers = Array.from(document.querySelectorAll('#paperList .pub'));
+  var interests = Array.from(document.querySelectorAll('.interests [data-topic]'));
+  var filters = document.querySelector('.filters');
+  var publications = document.getElementById('publications');
+  var prefix = '#publications/';
+  function matches(paper, topic) {
+    return !topic || paper.dataset.topics.split(' ').includes(topic);
   }
+  function filterPapers(topic) {
+    var count = 0;
+    papers.forEach(function (paper) {
+      paper.hidden = !matches(paper, topic);
+      if (!paper.hidden) count++;
+    });
+    interests.forEach(function (link) {
+      if (link.dataset.topic === topic) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    Array.from(filters.children).forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+    });
+    document.getElementById('paperCount').textContent = count + (count === 1 ? ' paper' : ' papers');
+  }
+  function addFilter(topic, label, fullName) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset.topic = topic;
+    button.setAttribute('aria-controls', 'paperList');
+    var total = document.createElement('span');
+    total.textContent = papers.filter(function (p) { return matches(p, topic); }).length;
+    button.appendChild(total);
+    button.setAttribute('aria-label', (fullName || 'All publications') + ', ' + total.textContent);
+    button.addEventListener('click', function () {
+      filterPapers(topic);
+      history.replaceState(null, '', topic ? prefix + topic : '#publications');
+    });
+    filters.appendChild(button);
+  }
+  addFilter('', 'All');
+  interests.forEach(function (link) {
+    link.hash = prefix + link.dataset.topic;
+    link.setAttribute('aria-label', 'View papers on ' + link.textContent);
+    link.addEventListener('click', function () {
+      if (location.hash === link.hash) syncTopic();
+    });
+    addFilter(link.dataset.topic, link.dataset.label, link.textContent);
+  });
+  filters.hidden = false;
+  function syncTopic() {
+    var selected = interests.find(function (a) { return a.hash === location.hash; });
+    var wasFiltered = papers.some(function (paper) { return paper.hidden; });
+    filterPapers(selected ? selected.dataset.topic : '');
+    if (selected) {
+      publications.scrollIntoView();
+      filters.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    } else if (wasFiltered && (location.hash === '#education' || location.hash === '#services')) {
+      // Restoring the full publication list moves sections below it.
+      document.querySelector(location.hash).scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', syncTopic);
+  syncTopic();
+
+  /* ----- active section and back to top ----- */
+  var links = Array.from(document.querySelectorAll('.nav__links a'));
+  var sections = links.map(function (a) { return document.querySelector(a.hash); });
+  var toTop = document.getElementById('toTop');
+  var pending = false;
+  function updateNav() {
+    pending = false;
+    var active = 0, lastTop = -Infinity;
+    sections.forEach(function (section, index) {
+      var y = section.getBoundingClientRect().top;
+      if (y <= 105 && y > lastTop) { active = index; lastTop = y; }
+    });
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) active = links.length - 1;
+    if (links[active].hash === '#interests' && !more.offsetWidth) active = 0;
+    links.forEach(function (link, index) {
+      link.classList.toggle('is-active', index === active);
+    });
+    more.classList.toggle('is-active', extra.contains(links[active]));
+    toTop.classList.toggle('is-visible', window.scrollY > 480);
+  }
+  function scheduleNav() {
+    if (!pending) { pending = true; requestAnimationFrame(updateNav); }
+  }
+  window.addEventListener('scroll', scheduleNav, { passive: true });
+  window.addEventListener('resize', scheduleNav);
+  updateNav();
 
   /* ----- scroll reveal ----- */
   var revealEls = document.querySelectorAll('.reveal');

@@ -24,7 +24,7 @@
    "email":"mailto:yuhang004@e.ntu.edu.sg",
    "sameAs":["https://scholar.google.com/citations?user=KWGURJoAAAAJ","https://github.com/zzzzzyh111","https://www.linkedin.com/in/yuhang-zhang-422a47279/"]}
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20260923b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218a">
   <script>
     // Flag JS availability (gates scroll-reveal styles) and apply the saved theme before first paint.
     document.documentElement.classList.add('js');
@@ -36,7 +36,7 @@
     })();
   </script>
 </head>
-<body>
+<body id="top">
   <!-- Background layer. Kept separate so it can later be swapped for a canvas / interactive effect. -->
   <div class="bg" aria-hidden="true"><canvas id="bgCanvas"></canvas></div>
 
@@ -46,9 +46,15 @@
       <nav class="nav__links" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#services">Services</a>
+        <a href="#publications"><span class="wide-label">Publications</span><span class="compact-label">Papers</span></a>
+        <button class="nav__more" type="button" aria-expanded="false" aria-controls="navExtra">
+          More <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <div class="nav__extra" id="navExtra">
+          <a href="#interests" class="compact-label">Interests</a>
+          <a href="#education">Education</a>
+          <a href="#services">Services</a>
+        </div>
       </nav>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -57,7 +63,7 @@
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main class="container">
 
     <!-- ===================== Hero ===================== -->
     <section class="hero" id="about">
@@ -73,7 +79,7 @@
         </p>
         <ul class="links">
           <li><a class="brand brand--mail" href="mailto:yuhang004@e.ntu.edu.sg"><svg class="icon icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>Email</a></li>
-          <li><a class="brand brand--scholar" href="https://scholar.google.com/citations?user=KWGURJoAAAAJ" target="_blank" rel="noopener"><svg class="icon icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a></li>
+          <li><a class="brand brand--scholar" aria-label="Google Scholar" href="https://scholar.google.com/citations?user=KWGURJoAAAAJ" target="_blank" rel="noopener"><svg class="icon icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span><span class="wide-label">Google </span>Scholar</span></a></li>
           <li><a class="brand brand--github" href="https://github.com/zzzzzyh111" target="_blank" rel="noopener"><svg class="icon icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
           <li><a class="brand brand--linkedin" href="https://www.linkedin.com/in/yuhang-zhang-422a47279/" target="_blank" rel="noopener"><svg class="icon icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
         </ul>
@@ -84,6 +90,10 @@
     <section class="section about reveal">
       <h2><span class="h2__emoji" aria-hidden="true">👋</span>Hi there!</h2>
       <p>
+        My research focuses on <strong>visuomotor learning</strong> and <strong>vision-language navigation and tracking</strong> for aerial robots,
+        with the goal of flying drones from a single camera in the real world.
+      </p>
+      <p>
         I'm Yuhang Zhang, a Ph.D. candidate at
         <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a> (NTU), Singapore,
         advised by <a href="https://www.iclab.to/" target="_blank" rel="noopener">Assoc. Prof. Mir Feroskhan</a>.
@@ -92,20 +102,16 @@
         and my B.Eng. from Harbin Engineering University (HEU), supervised by
         <a href="https://faculty.hrbeu.edu.cn/guanben/zh_CN/tzybd/23645/list/index.htm" target="_blank" rel="noopener">Prof. Ben Guan</a>.
       </p>
-      <p>
-        My research focuses on <strong>visuomotor learning</strong> and <strong>vision-language navigation and tracking</strong> for aerial robots,
-        with the goal of flying drones from a single camera in the real world.
-      </p>
     </section>
 
     <!-- ===================== Research Interests ===================== -->
     <section class="section reveal" id="interests">
       <h2><span class="h2__emoji" aria-hidden="true">🔬</span>Research Interests</h2>
       <ul class="interests">
-        <li>Embodied Visual Intelligence</li>
-        <li>Visuomotor Policy Learning</li>
-        <li>World Models</li>
-        <li>Vision-Language Navigation and Tracking</li>
+        <li><a href="#publications" data-topic="embodied-vision" data-label="Embodied vision">Embodied Visual Intelligence</a></li>
+        <li><a href="#publications" data-topic="visuomotor" data-label="Visuomotor">Visuomotor Policy Learning</a></li>
+        <li><a href="#publications" data-topic="world-models" data-label="World models">World Models</a></li>
+        <li><a href="#publications" data-topic="vln" data-label="Vision-language navigation">Vision-Language Navigation and Tracking</a></li>
       </ul>
     </section>
 
@@ -135,9 +141,11 @@
     <section class="section reveal" id="publications">
       <h2><span class="h2__emoji" aria-hidden="true">📝</span>Publications</h2>
       <p class="section__note">Selected first-author publications. See <a href="https://scholar.google.com/citations?user=KWGURJoAAAAJ" target="_blank" rel="noopener">Google Scholar</a> for the full list.</p>
-      <ol class="pubs">
+      <div class="filters" role="group" aria-label="Filter publications by research interest" hidden></div>
+      <span class="sr-only" id="paperCount" role="status"></span>
+      <ol class="pubs" id="paperList">
 
-        <li class="pub reveal" style="--i:0">
+        <li class="pub reveal" data-topics="embodied-vision world-models" style="--i:0">
           <a class="pub__thumb" href="https://eugshang.github.io/Skytopia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/skytopia.webp" type="image/webp">
@@ -157,7 +165,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:1">
+        <li class="pub reveal" data-topics="embodied-vision visuomotor" style="--i:1">
           <a class="pub__thumb" href="https://yuhangzhang.com/GaussFly_Web/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/gaussfly.webp" type="image/webp">
@@ -177,7 +185,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:2">
+        <li class="pub reveal" data-topics="visuomotor" style="--i:2">
           <a class="pub__thumb" href="https://arxiv.org/abs/2602.01040" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/capo.webp" type="image/webp">
@@ -195,7 +203,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:3">
+        <li class="pub reveal" data-topics="embodied-vision visuomotor" style="--i:3">
           <a class="pub__thumb" href="https://yuhangzhang.com/OMC-RL-Website/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/omc-rl.webp" type="image/webp">
@@ -215,7 +223,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:4">
+        <li class="pub reveal" data-topics="embodied-vision vln" style="--i:4">
           <a class="pub__thumb" href="https://yuhangzhang.com/VLFly/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/vlfly.webp" type="image/webp">
@@ -235,7 +243,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:5">
+        <li class="pub reveal" data-topics="visuomotor" style="--i:5">
           <a class="pub__thumb" href="https://ieeexplore.ieee.org/document/10960642" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/cl4nav.webp" type="image/webp">
@@ -254,7 +262,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:6">
+        <li class="pub reveal" data-topics="embodied-vision" style="--i:6">
           <a class="pub__thumb" href="https://ieeexplore.ieee.org/document/10684842" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/npe-drl.webp" type="image/webp">
@@ -273,7 +281,7 @@
           </div>
         </li>
 
-        <li class="pub reveal" style="--i:7">
+        <li class="pub reveal" data-topics="embodied-vision" style="--i:7">
           <a class="pub__thumb" href="https://arc.aiaa.org/doi/abs/10.2514/6.2023-3813" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <picture>
               <source srcset="assets/figs/aiaa-framework.webp" type="image/webp">
@@ -368,7 +376,7 @@
     <p class="footer__small">Hand-built with plain HTML &amp; CSS · Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="assets/js/bg.js?v=20260923b" defer></script>
-  <script src="assets/js/main.js?v=20260923b" defer></script>
+  <script src="assets/js/bg.js?v=20261218a" defer></script>
+  <script src="assets/js/main.js?v=20261218a" defer></script>
 </body>
 </html>
