@@ -105,10 +105,19 @@
   syncTopic();
 
   /* ----- short, opt-in publication previews ----- */
+  var stopActivePreview;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && stopActivePreview) stopActivePreview();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && stopActivePreview) stopActivePreview();
+  });
   document.querySelectorAll('.pub__preview').forEach(function (box) {
     var video = box.querySelector('video');
     var button = box.querySelector('.pub__play');
     var label = button.querySelector('.pub__play-label');
+    var view = button.querySelector('.pub__view');
+    var kind = view.textContent;
     var original = label.textContent;
     var hoverTimer;
     if (!video.canPlayType('video/mp4')) return;
@@ -116,12 +125,16 @@
 
     function stop() {
       clearTimeout(hoverTimer);
+      if (stopActivePreview === stop) stopActivePreview = null;
       video.pause();
       box.classList.remove('is-playing');
       label.textContent = original;
+      view.textContent = kind;
     }
     function play() {
       clearTimeout(hoverTimer);
+      if (stopActivePreview) stopActivePreview();
+      stopActivePreview = stop;
       if (!video.src) video.src = video.dataset.src;
       video.currentTime = 0;
       video.muted = true;
@@ -131,8 +144,15 @@
         if (error.name !== 'AbortError') stop();
       });
     }
+    function updateView() {
+      if (video.paused || !video.dataset.onboard) return;
+      var name = video.currentTime < Number(video.dataset.onboard) ? 'External view' : 'Onboard view';
+      if (view.textContent !== name) view.textContent = name;
+    }
+    video.addEventListener('timeupdate', updateView);
     video.addEventListener('playing', function () {
       if (video.paused) return;
+      updateView();
       box.classList.add('is-playing');
       label.textContent = 'Stop';
     });
@@ -154,8 +174,6 @@
       else stop();
     });
     button.addEventListener('blur', stop);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) stop();
